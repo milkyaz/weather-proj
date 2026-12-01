@@ -97,6 +97,9 @@ async function getCity(city) {
 }
 
 .right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   color: white;
   background-color: #222831;
   height: 623px;

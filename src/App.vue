@@ -60,35 +60,49 @@ async function getCity(city) {
 
 <template>
   <main class="main">
-    <Error :error="errorDisplay"/>
-    <div v-if="data" class="stat">
-      <div class="stat-list">
-        <State v-for="item in dataModified" v-bind="item" :key="item.label"/>
+    <div class="left"></div>
+    <div class="right">
+      <Error :error="errorDisplay"/>
+      <div v-if="data" class="stat">
+        <div class="stat-list">
+          <State v-for="item in dataModified" v-bind="item" :key="item.label"/>
+        </div>
+        <div class="day-card__list">
+          <DayCard v-for="(item, i) in days"
+                   :key="item.date"
+                   :weather-code="item.day.condition.code"
+                   :temp="item.day.maxtemp_c"
+                   :date="new Date(item.date)"
+                   :is-active="activeIndex == i"
+                   @click="() => activeIndex = i"
+          />
+        </div>
       </div>
-      <div class="day-card__list">
-        <DayCard v-for="(item, i) in days"
-                 :key="item.date"
-                 :weather-code="item.day.condition.code"
-                 :temp="item.day.maxtemp_c"
-                 :date="new Date(item.date)"
-                 :is-active="activeIndex == i"
-                 @click="() => activeIndex = i"
-        />
-      </div>
+      <CitySelect @selected-city="getCity"/>
     </div>
-    <CitySelect @selected-city="getCity"/>
   </main>
 
 </template>
 <style scoped>
 .main {
   display: flex;
-  flex-direction: column;
-  gap: 16px;
+  flex-direction: row;
+  align-items: center;
+}
+
+.left {
+  background-image: url("/public/bg.png");
+  width: 493px;
+  height: 666px;
+}
+
+.right {
   color: white;
   background-color: #222831;
+  height: 623px;
   padding: 30px 80px;
-  border-radius: 20px;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
 }
 
 .day-card__list {

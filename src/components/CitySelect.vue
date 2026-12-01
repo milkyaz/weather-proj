@@ -34,7 +34,13 @@ onMounted(() => {
       </BaseButton>
     </div>
     <div v-if="isEdited" class="city-select__form">
-      <BaseInput placeholder="Введите город" :value="city" @update:value="updateCity" @keyup.enter="select" />
+      <BaseInput
+          placeholder="Введите город"
+          :value="city"
+          @update:value="updateCity"
+          @keyup.enter="select"
+          v-focus
+      />
       <BaseButton @click="select">Сохранить</BaseButton>
     </div>
   </div>

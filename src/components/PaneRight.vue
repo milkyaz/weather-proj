@@ -49,7 +49,7 @@ const errorDisplay = computed(() => {
         <State v-for="item in statData" v-bind="item" :key="item.label"/>
       </div>
       <div class="day-card__list">
-        <DayCard v-for="(item, i) in data.forecast.forecastday"
+        <DayCard v-for="(item, i) in data.forecast?.forecastday"
                  :key="item.date"
                  :weather-code="item.day.condition.code"
                  :temp="item.day.maxtemp_c"
@@ -59,7 +59,7 @@ const errorDisplay = computed(() => {
         />
       </div>
     </div>
-    <CitySelect @selected-city="(city) => emit('select-city', city)"/>
+    <CitySelect />
   </div>
 </template>
 

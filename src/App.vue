@@ -1,7 +1,8 @@
 <script setup>
-import {onMounted, provide, ref, watch} from "vue";
+import {onBeforeMount, onMounted, provide, ref, watch} from "vue";
 import PaneRight from "./components/PaneRight.vue";
 import {provideCity} from "./constants.js";
+import PaneLeft from "./components/PaneLeft.vue";
 
 const API_ENDPOINT = 'https://api.weatherapi.com/v1';
 const savedCity = ref('Moscow');
@@ -16,7 +17,7 @@ watch(city, () => {
   getCity(city.value);
 })
 
-onMounted(() => {
+onBeforeMount(() => {
   getCity(city.value);
 })
 
@@ -37,12 +38,16 @@ async function getCity(city) {
   error.value = null;
   data.value = await res.json();
 }
+
+function handleIndex(i) {
+  activeIndex.value = i
+}
 </script>
 
 <template>
   <main class="main">
-    <div class="left"></div>
-    <PaneRight :error :data :active-index='activeIndex' @select-index="(i) => (activeIndex = i)"/>
+    <PaneLeft :data :active-index="activeIndex" :city />
+    <PaneRight :error :data :active-index='activeIndex' @select-index="handleIndex"/>
   </main>
 
 </template>
@@ -51,12 +56,6 @@ async function getCity(city) {
   display: flex;
   flex-direction: row;
   align-items: center;
-}
-
-.left {
-  background-image: url("/public/bg.png");
-  width: 493px;
-  height: 666px;
 }
 
 </style>

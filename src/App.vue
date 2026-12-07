@@ -1,5 +1,5 @@
 <script setup>
-import {onBeforeMount, onMounted, provide, ref, watch} from "vue";
+import {onBeforeMount, provide, ref, watch} from "vue";
 import PaneRight from "./components/PaneRight.vue";
 import {provideCity} from "./constants.js";
 import PaneLeft from "./components/PaneLeft.vue";
@@ -10,6 +10,7 @@ const data = ref();
 const error = ref();
 const activeIndex = ref(0);
 let city = ref('Moscow');
+const isLoading = ref(false);
 
 provide(provideCity, city);
 
@@ -29,14 +30,22 @@ async function getCity(city) {
     key: '3416e0548f3f4e1185f63806262710',
     days: 3
   })
-  const res = await fetch(`${API_ENDPOINT}/forecast.json?${params.toString()}`);
-  if (res.status !== 200) {
-    error.value = await res.json();
-    data.value = null;
-    return;
+  isLoading.value = true;
+  try {
+    const res = await fetch(`${API_ENDPOINT}/forecast.json?${params.toString()}`);
+    if (res.status !== 200) {
+      error.value = await res.json();
+      data.value = null;
+      return;
+    }
+    error.value = null;
+    data.value = await res.json();
+  } catch (e) {
+
+  } finally {
+    isLoading.value = false;
   }
-  error.value = null;
-  data.value = await res.json();
+
 }
 
 function handleIndex(i) {
@@ -46,7 +55,7 @@ function handleIndex(i) {
 
 <template>
   <main class="main">
-    <PaneLeft :data :active-index="activeIndex" :city />
+    <PaneLeft :data :active-index="activeIndex" :city/>
     <PaneRight :error :data :active-index='activeIndex' @select-index="handleIndex"/>
   </main>
 

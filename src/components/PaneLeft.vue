@@ -18,40 +18,40 @@ const options = {
 
 const state = computed(() => {
   if (!data) {
-    return []
+    return null;
   }
-  return [
-    {
+  return {
       weekday: new Date(data.forecast?.forecastday[activeIndex].date).toLocaleDateString('ru-Ru', {weekday: 'long'}),
       date: new Date(data.forecast?.forecastday[activeIndex].date).toLocaleDateString('ru-RU', options),
       code: data.forecast?.forecastday[activeIndex].day.condition.code,
       temp: data.forecast?.forecastday[activeIndex].day.maxtemp_c,
       text: data.forecast?.forecastday[activeIndex].day.condition.text,
     }
-  ]
 })
 
 </script>
 
 <template>
-  <div class="pane-left" v-for="item in state">
+  <div class="pane-left">
     <!--    <span>{{data.current.condition.text}}</span>-->
-    <div class="pane-left__top">
-      <span class="pane-left__top-title">{{ item.weekday }}</span>
-      <span class="pane-left__top-text">{{ item.date }}</span>
-      <div class="pane-left__top-text"><img class="pane-left__top-icon" src="/src/assets/location.svg" alt="location"/>{{
-          city
-        }}
+    <div v-if="state" class="pane-left__content">
+      <div class="pane-left__top">
+        <span class="pane-left__top-title">{{ state.weekday }}</span>
+        <span class="pane-left__top-text">{{ state.date }}</span>
+        <div class="pane-left__top-text"><img class="pane-left__top-icon" src="/src/assets/location.svg" alt="location"/>{{
+            city
+          }}
+        </div>
       </div>
-    </div>
-    <div class="pane-left__bottom">
-      <div class="pane-left__bottom-icon">
-        <IconSun v-if="item.code <= 1003" size="95"/>
-        <IconCloud v-if="item.code >= 1006 && item.code < 1063" size="95"/>
-        <IconRain v-if="item.code >= 1063" size="95"/>
+      <div class="pane-left__bottom">
+        <div class="pane-left__bottom-icon">
+          <IconSun v-if="state.code <= 1003" size="95"/>
+          <IconCloud v-if="state.code >= 1006 && state.code < 1063" size="95"/>
+          <IconRain v-if="state.code >= 1063" size="95"/>
+        </div>
+        <span class="pane-left__bottom-temp">{{ state.temp + "°C" }}</span>
+        <span class="pane-left__bottom-text">{{ state.text }}</span>
       </div>
-      <span class="pane-left__bottom-temp">{{ item.temp + "°C" }}</span>
-      <span class="pane-left__bottom-text">{{ item.text }}</span>
     </div>
   </div>
 
@@ -67,6 +67,13 @@ const state = computed(() => {
   width: 493px;
   height: 666px;
   color: white;
+}
+
+.pane-left__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
 }
 
 .pane-left__top {

@@ -1,10 +1,10 @@
 <script setup>
-const props = defineProps(['value']);
-const emit = defineEmits(['update:value']);
+const model = defineModel('');
+
 </script>
 
 <template>
-  <input class="cs-input" :value="props.value" @input="emit('update:value', $event.target.value)"/>
+  <input v-model="model" class="cs-input"/>
 </template>
 
 <style scoped>

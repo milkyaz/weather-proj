@@ -1,28 +1,21 @@
 <script setup>
 import BaseButton from "./BaseButton.vue";
-import {onMounted, ref} from "vue";
+import {inject, ref} from "vue";
 import BaseInput from "./BaseInput.vue";
+import {provideCity} from "../constants.js";
 
-const emit = defineEmits(['selectedCity']);
 let isEdited = ref(false);
-let city = ref('Moscow');
+const city = inject(provideCity);
+const inputValue = ref(city.value);
 
 function select() {
   isEdited.value = false;
-  emit('selectedCity', city.value);
+  city.value = inputValue.value;
 }
 
 function edit() {
   isEdited.value = true;
 }
-
-function updateCity(newCity) {
-  city.value = newCity;
-}
-
-onMounted(() => {
-  emit('selectedCity', city.value);
-})
 </script>
 
 <template>
@@ -36,9 +29,8 @@ onMounted(() => {
     <div v-if="isEdited" class="city-select__form">
       <BaseInput
           placeholder="Введите город"
-          :value="city"
-          @update:value="updateCity"
           @keyup.enter="select"
+          v-model="inputValue"
           v-focus
       />
       <BaseButton @click="select">Сохранить</BaseButton>

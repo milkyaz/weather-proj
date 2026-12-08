@@ -55,7 +55,7 @@ function handleIndex(i) {
 
 <template>
   <main class="main">
-    <PaneLeft :data :active-index="activeIndex" :city/>
+    <PaneLeft :data :is-loading :active-index="activeIndex" :city/>
     <PaneRight :error :data :active-index='activeIndex' @select-index="handleIndex"/>
   </main>
 

@@ -4,10 +4,11 @@ import IconCloud from "../icons/weather/IconCloud.vue";
 import IconRain from "../icons/weather/IconRain.vue";
 import IconSun from "../icons/weather/IconSun.vue";
 
-const {data, activeIndex = 0, city} = defineProps({
+const {data, activeIndex = 0, city, isLoading} = defineProps({
   data: Object,
   activeIndex: Number,
-  city: String
+  city: String,
+  isLoading: Boolean
 })
 
 const options = {
@@ -33,8 +34,8 @@ const state = computed(() => {
 
 <template>
   <div class="pane-left">
-    <!--    <span>{{data.current.condition.text}}</span>-->
-    <div v-if="state" class="pane-left__content">
+    <div v-if="isLoading">Загружаем погоду...</div>
+    <div v-else-if="state" class="pane-left__content">
       <div class="pane-left__top">
         <span class="pane-left__top-title">{{ state.weekday }}</span>
         <span class="pane-left__top-text">{{ state.date }}</span>

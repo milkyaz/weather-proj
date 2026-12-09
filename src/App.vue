@@ -41,7 +41,8 @@ async function getCity(city) {
     error.value = null;
     data.value = await res.json();
   } catch (e) {
-
+    error.value = `Проверьте подключение к интернету и попробуйте ещё раз.`;
+    data.value = null;
   } finally {
     isLoading.value = false;
   }

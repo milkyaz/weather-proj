@@ -43,7 +43,7 @@ const errorDisplay = computed(() => {
 
 <template>
   <div class="right">
-    <Error v-if="error" :error="errorDisplay"/>
+    <Error v-if="error" :error="errorDisplay || error"/>
     <div v-if="data" class="stat">
       <div class="stat-list">
         <State v-for="item in statData" v-bind="item" :key="item.label"/>

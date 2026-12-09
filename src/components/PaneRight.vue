@@ -8,7 +8,7 @@ import {computed} from "vue";
 
 const {data, error, activeIndex} = defineProps({
   data: Object,
-  error: Object,
+  error: [Object, String],
   activeIndex: Number
 })
 const errorMap = new Map([[1006, 'Указанный город не найден']])
@@ -36,14 +36,19 @@ const statData = computed(() => {
 })
 
 const errorDisplay = computed(() => {
-  return errorMap.get(error.error?.code)
+  if (typeof error === 'string') {
+    return error;
+  }
+
+  return errorMap.get(error?.error?.code)
+      ?? 'Не удалось получить данные о погоде. Попробуйте позже.';
 })
 
 </script>
 
 <template>
   <div class="right">
-    <Error v-if="error" :error="errorDisplay || error"/>
+    <Error v-if="error" :error="errorDisplay"/>
     <div v-if="data" class="stat">
       <div class="stat-list">
         <State v-for="item in statData" v-bind="item" :key="item.label"/>

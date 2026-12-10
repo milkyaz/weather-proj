@@ -33,7 +33,7 @@ async function getCity(city) {
   isLoading.value = true;
   try {
     const res = await fetch(`${API_ENDPOINT}/forecast.json?${params.toString()}`);
-    if (res.status !== 200) {
+    if (!res.ok) {
       error.value = await res.json();
       data.value = null;
       return;
